@@ -1,0 +1,2 @@
+skill.display_name=Beautiful Web Page Generator
+skill.description=Generates polished modern web pages as self-contained single-file HTML with color, typography, layout and motion design, covering landing pages, product showcase pages, personal homepages and dashboards. Use when the user asks to build or beautify a web page, create an HTML page, or generate a visual presentation page; not for Kingdee ERP business operations or backend and build-tooling projects.

@@ -1,0 +1,16 @@
+# Derived from SKILL.md, manifest.yaml and CHANGELOG.md.
+# Fill the remaining platform fields manually; derivation preserves them.
+schema_version: "1.0.0"
+name: "beautiful-web-page"
+display_name: "漂亮 Web 页面生成"
+description: "生成漂亮的现代 Web 页面（单文件 HTML，自包含，含配色、字体、布局与动效设计），适用于落地页、产品展示页、个人主页、数据看板。当用户要求写网页、做 HTML 页面、美化网页或生成可视化展示页面时使用；不用于金蝶 ERP 业务操作或需要后端服务、构建工程的需求。"
+version: "1.0.0"
+change_log: [{"type": "new", "description": "首个版本：生成自包含、视觉精致的单文件现代 Web 页面，覆盖落地页、展示页、个人主页与数据看板"}]
+displayed_category: ''
+team: ''
+developer_type: ''
+connectors: []
+visibility_scopes: []
+preset_install: null
+platform_adapts: []
+show_on_home: null

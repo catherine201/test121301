@@ -1,0 +1,7 @@
+[
+  {"query": "帮我写一个漂亮的咖啡品牌落地页", "should_trigger": true},
+  {"query": "做一个好看的网页展示我们团队的介绍", "should_trigger": true},
+  {"query": "生成一个现代风格的数据看板 HTML 页面", "should_trigger": true},
+  {"query": "查一下这个月的销售订单", "should_trigger": false},
+  {"query": "帮我写一份季度工作总结报告", "should_trigger": false}
+]

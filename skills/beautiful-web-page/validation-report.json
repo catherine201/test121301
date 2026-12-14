@@ -1,0 +1,477 @@
+{
+  "summary": {
+    "ok": 50,
+    "block": 0,
+    "warn": 0,
+    "total": 50,
+    "passed": true
+  },
+  "scoring": {
+    "total_score": 100.0,
+    "verdict": "pass",
+    "groups": {
+      "dir": {
+        "score": 100.0,
+        "weight": 8
+      },
+      "yaml": {
+        "score": 100.0,
+        "weight": 10
+      },
+      "body": {
+        "score": 100.0,
+        "weight": 8
+      },
+      "script": {
+        "score": 100.0,
+        "weight": 6
+      },
+      "security": {
+        "score": 100.0,
+        "weight": 14
+      },
+      "kingdee": {
+        "score": 100.0,
+        "weight": 10
+      }
+    }
+  },
+  "groups": {
+    "dir": {
+      "label": "目录与文件结构",
+      "score": "9/9",
+      "rules": [
+        {
+          "id": "SKILL.md file exists",
+          "name": "SKILL.md 文件存在",
+          "severity": "block",
+          "desc": "根目录必须包含 SKILL.md",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Foundation delivery files exist",
+          "name": "基础交付文件存在",
+          "severity": "warn",
+          "desc": "foundation 导入需要 skill.yaml 与 yaml-i18n/zh-CN.txt；缺失的文件在编辑会话中修复",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "SKILL.md file size",
+          "name": "SKILL.md 文件大小",
+          "severity": "block",
+          "desc": "SKILL.md 文件不得超过 64KB",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Skill package size",
+          "name": "技能包大小",
+          "severity": "block",
+          "desc": "打包 ZIP 估算体积不得超过 50MB",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Directory name matches name",
+          "name": "目录名与 name 字段一致",
+          "severity": "block",
+          "desc": "name 字段必须与父目录名完全一致",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Standard directory and file check",
+          "name": "标准目录与一级文件检查",
+          "severity": "warn",
+          "desc": "只允许 scripts/、references/、assets/、templates/、i18n/、yaml-i18n/、examples/、evals/、.meta/、properties/ 子目录及标准一级文件；隐藏点文件除外。旧版 evals/ 仅保留在本地",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Referenced file exists",
+          "name": "引用文件存在",
+          "severity": "block",
+          "desc": "正文中引用的文件必须实际存在",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "File reference depth",
+          "name": "文件引用深度",
+          "severity": "warn",
+          "desc": "文件引用必须为单层，不允许嵌套链",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "CHANGELOG header format",
+          "name": "CHANGELOG 标题格式",
+          "severity": "block",
+          "desc": "版本标题须为 `## X.Y.Z — YYYY-MM-DD`、`## vX.Y.Z [状态] [通道]` 或 `## vX.Y.Z [状态] [通道] — YYYY-MM-DD HH:mm`（省略日期段时必须带方括号标签）",
+          "status": "ok",
+          "msg": null
+        }
+      ]
+    },
+    "yaml": {
+      "label": "YAML 元数据",
+      "score": "13/13",
+      "rules": [
+        {
+          "id": "Frontmatter format valid",
+          "name": "Frontmatter 格式有效",
+          "severity": "block",
+          "desc": "必须有以 --- 分隔的有效 YAML",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "name field required",
+          "name": "name 字段必填",
+          "severity": "block",
+          "desc": "name 字段不能为空",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "name length 1-64 chars",
+          "name": "name 长度 1-64 字符",
+          "severity": "block",
+          "desc": "name 必须为 1-64 个字符",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "name character pattern",
+          "name": "name 字符规范",
+          "severity": "block",
+          "desc": "只允许小写字母 a-z、数字 0-9 和连字符",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "name boundary characters",
+          "name": "name 首尾字符",
+          "severity": "block",
+          "desc": "不能以连字符开头或结尾",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "name no consecutive hyphens",
+          "name": "name 无连续连字符",
+          "severity": "block",
+          "desc": "不能包含连续连字符 --",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "name must be unquoted",
+          "name": "name 字段不得加引号",
+          "severity": "block",
+          "desc": "name 值不得加引号；平台提交端按原始文本解析 frontmatter，会把引号当作名称的一部分",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "description required",
+          "name": "description 必填",
+          "severity": "block",
+          "desc": "description 不能为空",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "description must be plain string",
+          "name": "description 必须为纯文本字符串",
+          "severity": "block",
+          "desc": "description 必须为纯文本；{{...}} 模板标记会导致技能列表解析失败",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "description length limit",
+          "name": "description 长度限制",
+          "severity": "warn",
+          "desc": "应不超过 512 个字符",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "tags array format",
+          "name": "tags 数组格式",
+          "severity": "warn",
+          "desc": "tags 必须为字符串数组，每项 ≤32 字符",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "allowed-tools format valid",
+          "name": "allowed-tools 格式有效",
+          "severity": "warn",
+          "desc": "allowed-tools 支持字符串列表或逗号分隔字符串",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "allowed-tools no wildcards",
+          "name": "allowed-tools 无通配符",
+          "severity": "block",
+          "desc": "allowed-tools 条目不得包含 * 或 ? 通配符",
+          "status": "ok",
+          "msg": null
+        }
+      ]
+    },
+    "body": {
+      "label": "正文规范",
+      "score": "2/2",
+      "rules": [
+        {
+          "id": "Body line count limit",
+          "name": "正文行数限制",
+          "severity": "block",
+          "desc": "SKILL.md 正文不得超过 500 行",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Body token limit",
+          "name": "正文 token 限制",
+          "severity": "warn",
+          "desc": "正文指令建议不超过 5000 token（估算）",
+          "status": "ok",
+          "msg": null
+        }
+      ]
+    },
+    "script": {
+      "label": "脚本规范",
+      "score": "2/2",
+      "rules": [
+        {
+          "id": "Interactive prompt scan",
+          "name": "交互式输入扫描",
+          "severity": "block",
+          "desc": "扫描 input()/readline()/getpass() 交互式调用",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Usage documentation",
+          "name": "使用说明文档",
+          "severity": "warn",
+          "desc": "检查 argparse / --help / docstring 使用说明",
+          "status": "ok",
+          "msg": null
+        }
+      ]
+    },
+    "security": {
+      "label": "安全与合规",
+      "score": "5/5",
+      "rules": [
+        {
+          "id": "Sensitive info scan",
+          "name": "敏感信息扫描",
+          "severity": "block",
+          "desc": "正则匹配 API Key / 密码 / Token / Secret / 凭据 / 脚本内联 / Base64 编码凭据模式",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "ERP connection config detection",
+          "name": "ERP 连接配置检测",
+          "severity": "block",
+          "desc": "检测服务地址 + 账号 + 用户名 + 密码同时出现的 ERP 连接配置",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Config leakage detection",
+          "name": "配置泄露检测",
+          "severity": "block",
+          "desc": "检查 mcp.json 鉴权 headers 值是否泄露到技能文件",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Dangerous operation scan",
+          "name": "危险操作扫描",
+          "severity": "block",
+          "desc": "检测危险删除、批量销毁类指令",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "Prompt injection scan",
+          "name": "提示词注入扫描",
+          "severity": "block",
+          "desc": "检测指令覆盖类注入表述",
+          "status": "ok",
+          "msg": null
+        }
+      ]
+    },
+    "kingdee": {
+      "label": "金蝶技能检查",
+      "score": "19/19",
+      "rules": [
+        {
+          "id": "manifest.yaml exists",
+          "name": "manifest.yaml 文件存在",
+          "severity": "block",
+          "desc": "金蝶技能必须包含 manifest.yaml",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "manifest required fields complete",
+          "name": "manifest 必填字段完整",
+          "severity": "block",
+          "desc": "display_name 为必填项",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "owner placeholder ignored",
+          "name": "owner 占位符会被忽略",
+          "severity": "warn",
+          "desc": "owner 占位符（user/kingdee/admin 等）会被忽略；请省略 owner 或填写开发者真实姓名",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "MCP skill allowed-tools required",
+          "name": "MCP 技能 allowed-tools 必填",
+          "severity": "block",
+          "desc": "非第三方、非 CLI 的 MCP 工具要求 frontmatter 中 allowed-tools 非空",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "allowed-tools matches manifest",
+          "name": "allowed-tools 与 manifest 一致",
+          "severity": "warn",
+          "desc": "allowed-tools 应与 manifest.yaml MCP 工具 id 一致（不含第三方与 cli-tools 条目）",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "tool_access.tools fields complete",
+          "name": "tool_access.tools 字段完整",
+          "severity": "warn",
+          "desc": "每个工具需包含 id/display_name/description/type",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "displayed_category valid",
+          "name": "displayed_category 合法值",
+          "severity": "block",
+          "desc": "Field optional (omit entirely when no suitable platform type); when present must be non-placeholder and non-empty; actual enum decided by list_skill_types",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "version format valid",
+          "name": "version 格式有效",
+          "severity": "warn",
+          "desc": "必须为 semver 格式 (x.y.z)",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "properties/tool.yaml ext-tools format",
+          "name": "properties/tool.yaml ext-tools 格式",
+          "severity": "warn",
+          "desc": "ext-tools/cli-tools 必须是 properties/tool.yaml 仅有的顶层键；ext-tools 存在时须为非空字符串列表",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "tool.yaml unknown top-level keys",
+          "name": "tool.yaml 未知顶层键",
+          "severity": "block",
+          "desc": "properties/tool.yaml 仅允许顶层键 ext-tools 与 cli-tools；出现其他键时 Work 会整份作废该文件",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "tool.yaml without third-party tools",
+          "name": "tool.yaml 无第三方工具",
+          "severity": "warn",
+          "desc": "properties/tool.yaml 没有 ext-tools 键（或为空列表）——仅声明了 cli-tools；仅提醒，不拦截",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "ext-tools excluded from allowed-tools",
+          "name": "ext-tools 不得出现在 allowed-tools",
+          "severity": "block",
+          "desc": "第三方工具只声明在 properties/tool.yaml；任何 ext-tools 条目都不得出现在 SKILL.md 的 allowed-tools 中",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "third-party tools declared in tool.yaml",
+          "name": "第三方工具已声明在 tool.yaml",
+          "severity": "warn",
+          "desc": "allowed-tools 中匹配已知第三方特征（mcp_ext_*）的条目不属于 allowed-tools；只应声明在 properties/tool.yaml 的 ext-tools 中",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "ext-tools entry limit",
+          "name": "ext-tools 条目数上限",
+          "severity": "block",
+          "desc": "ext-tools 最多 32 个条目（Work 运行时限制）",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "tool.yaml size limit",
+          "name": "tool.yaml 大小上限",
+          "severity": "block",
+          "desc": "properties/tool.yaml 不得超过 4 KB（Work 运行时限制）",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "ext-tools id format",
+          "name": "ext-tools 工具 ID 格式",
+          "severity": "block",
+          "desc": "ext-tools 工具 ID：最多 64 字符，仅字母/数字/点/下划线/短横线，以字母或数字开头（Work 运行时规则）",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "ext-tools within manifest",
+          "name": "ext-tools 须写入 manifest",
+          "severity": "warn",
+          "desc": "每个 ext-tools 条目也必须写入 manifest 的 tool_access.tools",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "tool_access.tools source fields complete",
+          "name": "tool_access.tools 来源字段完整",
+          "severity": "warn",
+          "desc": "带来源记录的条目须同时带该来源必填的字段（provider_type/tenant；个人 MCP 为 service_name）；同名多服务的合法留空不算缺失",
+          "status": "ok",
+          "msg": null
+        },
+        {
+          "id": "tool_access source matches declaration position",
+          "name": "tool_access 来源与声明位置一致",
+          "severity": "warn",
+          "desc": "来源为第三方工具的应声明在 ext-tools；其余非内置来源应出现在 SKILL.md 的 allowed-tools",
+          "status": "ok",
+          "msg": null
+        }
+      ]
+    }
+  }
+}
